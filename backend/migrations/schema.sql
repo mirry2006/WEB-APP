@@ -4,10 +4,7 @@
 --  Compatible with: MySQL 8.0+ / MariaDB 10.5+
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `greenfield institute`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
+CREATE DATABASE IF NOT EXISTS `greenfield institute` DEFAULT CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 USE `greenfield institute`;
 
 -- ------------------------------------------------------------
@@ -35,7 +32,7 @@ CREATE TABLE IF NOT EXISTS students (
     phone VARCHAR(20) DEFAULT NULL,
     address TEXT DEFAULT NULL,
     date_of_birth DATE DEFAULT NULL,
-    course_id INT DEFAULT NULL,
+    course_id INT UNSIGNED DEFAULT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
@@ -77,6 +74,11 @@ CREATE TABLE IF NOT EXISTS admins (
 -- ------------------------------------------------------------
 INSERT IGNORE INTO admins (username, password, email) VALUES
 ('admin', '$2y$10$eSW89scFyhjHrhFFvq58Ae1zWGdUkrJg7zmQrAjUW3FF2rLX9j89a', 'admin@greenfield.edu');
+
+INSERT IGNORE INTO students (username, name, registration_number, password, email, phone, address, date_of_birth, course_id) VALUES
+('Brenda Atieno', 'Brenda Atieno', 'REG1001', '$2y$10$rZlxaRpbkzQZJyuwFEkU/.w1byZ5tgqSDDHEPElhch3KpeV/pCs/y', 'brenda@greenfield.edu', '', '', '2000-01-01', NULL),
+('George Kmau', 'George Kmau', 'REG1002', '$2y$10$72eE5kW/Hu.vSxi62McqbuON5XTc2.VWtzN/tcQOOCZi24RQq0bF2', 'george@greenfield.edu', '', '', '2000-01-01', NULL),
+('Test User', 'Test User', 'REG1003', '$2y$10$LDN53W0PnKlR/2yBhyMFSOM91qfpGl1yfu8ZKWxTsoQSqS6W0blGW', 'muthem116@gmail.com', '', '', '2000-01-01', NULL);
 
 INSERT IGNORE INTO courses (id, code, title, description, credits) VALUES
 (1, 'CS101', 'Introduction to Programming', 'Learn the fundamentals of programming and logic using PHP.', 3),

@@ -242,7 +242,7 @@ class Student {
             "ALTER TABLE " . $this->table_name . " MODIFY phone VARCHAR(20) NULL",
             "ALTER TABLE " . $this->table_name . " MODIFY address TEXT NULL",
             "ALTER TABLE " . $this->table_name . " MODIFY date_of_birth DATE NULL",
-            "ALTER TABLE " . $this->table_name . " MODIFY course_id INT DEFAULT NULL",
+            "ALTER TABLE " . $this->table_name . " MODIFY course_id INT UNSIGNED DEFAULT NULL",
         ] as $sql) {
             try {
                 $this->conn->exec($sql);
@@ -256,8 +256,8 @@ class Student {
         $this->conn->exec(
             "CREATE TABLE IF NOT EXISTS student_courses (
                 id INT AUTO_INCREMENT PRIMARY KEY,
-                student_id INT NOT NULL,
-                course_id INT NOT NULL,
+                student_id INT UNSIGNED NOT NULL,
+                course_id INT UNSIGNED NOT NULL,
                 registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE KEY unique_student_course (student_id, course_id),
                 FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
